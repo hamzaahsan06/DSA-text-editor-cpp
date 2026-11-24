@@ -58,16 +58,16 @@ enum OpType
 // Represents a single undoable action in the editor using snapshots.
 struct Command
 {
-    OpType type = INSERT_TEXT;
-    int startLine = 0;
-    
-    DynamicArray<Line> before;
-    DynamicArray<Line> after;
-    
-    Position cursorBefore;
-    Position cursorAfter;
-    
-    int splitCol = 0;
-    
-    DynamicArray<Bookmark> removedBookmarks;
+    OpType type = INSERT_TEXT; // What kind of edit happened (insert, delete, replace, split, etc.).
+    int startLine = 0;         // The line index where the edit began.
+
+    DynamicArray<Line> before; // Snapshot of the affected lines before the edit (used by undo).
+    DynamicArray<Line> after;  // Snapshot of the affected lines after the edit (used by redo).
+
+    Position cursorBefore; // Where the cursor was before the edit (restored on undo).
+    Position cursorAfter;  // Where the cursor was after the edit (restored on redo).
+
+    int splitCol = 0; // Column where a line was split; used only by line-split commands.
+
+    DynamicArray<Bookmark> removedBookmarks; // Bookmarks deleted by this edit, saved so undo can restore them.
 };
